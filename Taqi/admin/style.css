@@ -1,0 +1,937 @@
+/* style.css */
+:root {
+    --slate-50: #f8fafc;
+    --slate-200: #e2e8f0;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+    --red-500: #ef4444;
+    --red-600: #dc2626;
+    --red-700: #b91c1c;
+    --emerald-50: #ecfdf5;
+    --emerald-200: #a7f3d0;
+    --emerald-600: #059669;
+    --emerald-700: #047857;
+    --emerald-800: #065f46;
+}
+
+body {
+    background-color: var(--slate-50);
+    color: var(--slate-800);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.main-container {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Link Kembali */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--slate-500);
+    text-decoration: none;
+    margin-bottom: 1.25rem;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--red-600);
+}
+
+.back-link svg {
+    transition: transform 0.2s ease;
+}
+
+.back-link:hover svg {
+    transform: translateX(-4px);
+}
+
+/* Card Form */
+.card {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-gradient-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0.375rem;
+    background: linear-gradient(to right, var(--red-600), #f43f5e);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--slate-900);
+    letter-spacing: -0.025em;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Form Styles */
+.form-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--slate-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-left: 0.125rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: rgba(248, 250, 252, 0.6);
+    border: 1px solid var(--slate-200);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--slate-900);
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-control::placeholder {
+    color: var(--slate-400);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--red-500);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+/* Custom Select */
+.select-wrapper {
+    position: relative;
+}
+
+select.form-control {
+    appearance: none;
+    cursor: pointer;
+}
+
+.select-icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    padding-right: 1rem;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    color: var(--slate-400);
+}
+
+/* Tombol Submit */
+.btn-submit {
+    width: 100%;
+    background-color: var(--red-600);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.1);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.btn-submit:hover {
+    background-color: var(--red-700);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Pesan Sukses (PHP Alert) */
+.alert-box {
+    margin-top: 0.5rem;
+}
+
+.alert-box p {
+    margin: 0;
+    padding: 1rem;
+    background-color: var(--emerald-50);
+    border: 1px solid var(--emerald-200);
+    border-radius: 0.75rem;
+    color: var(--emerald-800);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.alert-box a {
+    background-color: var(--emerald-600);
+    color: white;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.alert-box a:hover {
+    background-color: var(--emerald-700);
+}
+/* Tambahan untuk style.css */
+
+/* Global Layout Adjustment */
+.container-max {
+    width: 100%;
+    max-width: 80rem; /* 7xl */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+}
+
+/* Header & Navigasi */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to right, #b91c1c, #dc2626);
+    color: #ffffff;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background-opacity: 0.95;
+}
+
+.navbar-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    items-center: center;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .navbar-container {
+        flex-direction: row;
+    }
+}
+
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.badge-admin {
+    display: none;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 640px) {
+    .badge-admin {
+        display: inline-block;
+    }
+}
+
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .nav-menu {
+        justify-content: flex-end;
+        width: auto;
+    }
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.nav-link-active {
+    position: relative;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-link-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+}
+
+.nav-link-inactive {
+    opacity: 0.8;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.nav-link-inactive:hover {
+    opacity: 1;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    justify-content: center;
+}
+
+@media (min-width: 640px) {
+    .user-actions {
+        width: auto;
+    }
+}
+
+.user-badge {
+    background-color: #ffffff;
+    color: var(--red-600);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid #fee2e2;
+}
+
+.user-badge p {
+    margin: 0;
+}
+
+.btn-logout {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-logout:hover {
+    background-color: #ffffff;
+    color: var(--red-600);
+}
+
+.btn-logout:active {
+    transform: scale(0.98);
+}
+
+.btn-logout p {
+    margin: 0;
+}
+
+/* Main Dashboard Area */
+.main-dashboard {
+    padding-top: 7rem;
+    padding-bottom: 3rem;
+}
+
+/* Toolbar Panel (Cari & Tambah) */
+.toolbar-panel {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .toolbar-panel {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.search-container {
+    flex: 1;
+    max-width: 42rem;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-box-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-icon-inside {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    padding-left: 0.875rem;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    color: var(--slate-400);
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.625rem 1rem 0.625rem 2.5rem;
+    background-color: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--slate-900);
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--red-500);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.btn-search {
+    background-color: var(--slate-900);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-search:hover {
+    background-color: var(--slate-800);
+}
+
+.btn-search:active {
+    transform: scale(0.98);
+}
+
+.btn-reset-search {
+    background-color: var(--slate-100);
+    color: var(--slate-600);
+    padding: 0.625rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--slate-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.btn-reset-search:hover {
+    background-color: var(--slate-200);
+}
+
+.action-add-container {
+    display: flex;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .action-add-container {
+        justify-content: flex-end;
+    }
+}
+
+.btn-add-alumni {
+    width: 100%;
+    background-color: var(--red-600);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.1);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+@media (min-width: 768px) {
+    .btn-add-alumni {
+        width: auto;
+    }
+}
+
+.btn-add-alumni:hover {
+    background-color: var(--red-700);
+}
+
+.btn-add-alumni:active {
+    transform: scale(0.98);
+}
+
+/* Tabel Data */
+.table-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    overflow: hidden;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.table-data {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.table-thead-row {
+    background-color: var(--slate-50);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--slate-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.table-data th {
+    padding: 1rem 1.5rem;
+}
+
+.table-tbody {
+    display: table-row-group;
+}
+
+.table-tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.875rem;
+    color: #334155;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.table-tbody tr:hover {
+    background-color: rgba(248, 250, 252, 0.8);
+}
+
+.table-data td {
+    padding: 1rem 1.5rem;
+}
+
+.text-center { text-align: center; }
+.w-20 { width: 5rem; }
+.w-40 { width: 10rem; }
+
+.td-id {
+    font-weight: 700;
+    color: var(--slate-400);
+}
+
+.td-nama {
+    font-weight: 600;
+    color: var(--slate-900);
+}
+
+.badge-angkatan {
+    display: inline-flex;
+    align-items: center;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    font-weight: 700;
+    border: 1px solid rgba(254, 226, 226, 0.5);
+}
+
+.td-jurusan {
+    color: var(--slate-600);
+}
+
+.action-cell-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.btn-action-edit {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: var(--slate-100);
+    color: var(--slate-700);
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    border: 1px solid rgba(226, 232, 240, 0.4);
+    transition: background-color 0.2s ease;
+}
+
+.btn-action-edit:hover {
+    background-color: var(--slate-200);
+}
+
+.btn-action-delete {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    border: 1px solid rgba(254, 226, 226, 0.4);
+    transition: background-color 0.2s ease;
+}
+
+.btn-action-delete:hover {
+    background-color: #fee2e2;
+}
+
+.empty-state {
+    padding: 2rem;
+    text-align: center;
+    color: var(--slate-400);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Footer Styles */
+.footer-dashboard {
+    margin-top: auto;
+    flex-shrink: 0;
+    width: 100%;
+    background-color: var(--slate-900);
+    color: #cbd5e1;
+    border-top: 1px solid rgba(30, 41, 59, 0.8);
+}
+
+.footer-top {
+    padding-top: 1.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.footer-brand-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.footer-title {
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.footer-desc {
+    font-size: 0.875rem;
+    text-align: center;
+    font-weight: 400;
+    color: #e2e8f0;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.footer-line {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-bottom {
+    margin-top: 0.5rem;
+    padding-bottom: 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.copyright-year {
+    font-weight: 500;
+}
+
+.author-team {
+    color: var(--slate-500);
+}
+/* ==========================================================================
+   Tambahan Komponen Form (create.php & update.php)
+   ========================================================================== */
+
+.main-form-container {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    width: 100%;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+.back-link-wrapper {
+    margin-bottom: 1.25rem;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--slate-500);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.btn-back:hover {
+    color: var(--red-600);
+}
+
+.btn-back svg {
+    transition: transform 0.2s ease;
+}
+
+.btn-back:hover svg {
+    transform: translateX(-4px);
+}
+
+.form-card {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-decorator-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right, var(--red-600), #f43f5e);
+}
+
+.form-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--slate-900);
+    letter-spacing: -0.025em;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.form-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--slate-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-left: 0.125rem;
+}
+
+.form-input, .form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: rgba(248, 250, 252, 0.6);
+    border: 1px solid var(--slate-200);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--slate-900);
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-input::placeholder {
+    color: var(--slate-400);
+}
+
+.form-input:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--red-500);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.form-select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 2.5rem;
+}
+
+.select-icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    padding-right: 1rem;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    color: var(--slate-400);
+}
+
+.form-actions {
+    margin-top: 0.5rem;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--red-600);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--red-700);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}

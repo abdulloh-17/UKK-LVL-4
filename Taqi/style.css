@@ -1,0 +1,25 @@
+/* Mengimport base utility dari Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* Kustomisasi Tema Global & Animasi (Pengganti utility inline yang kompleks) */
+@theme {
+  --color-brand-primary: #b91c1c; /* red-700 */
+  --color-brand-secondary: #dc2626; /* red-600 */
+}
+
+/* Kustomisasi komponen tambahan untuk memperbersih struktur */
+.nav-fixed {
+  @apply fixed top-0 left-0 w-full bg-gradient-to-r from-red-700 to-red-600 text-white py-3.5 px-4 shadow-lg z-50 backdrop-blur-md bg-opacity-95;
+}
+
+.search-input {
+  @apply w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-500/10 transition-all duration-200;
+}
+
+.badge-angkatan {
+  @apply inline-flex items-center bg-red-50 text-red-700 text-xs px-2.5 py-1 rounded-md font-bold border border-red-100/50;
+}
+
+.footer-panel {
+  @apply mt-auto shrink-0 w-full bg-slate-900 text-slate-300 border-t border-slate-800/80;
+}
